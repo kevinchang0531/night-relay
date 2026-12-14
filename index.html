@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>夜行快遞 · NIGHT RELAY</title><meta name="description" content="東京、紐約、巴黎。限時送達五站，或開著跑車自由探索街區。">
+<meta property="og:image" content="https://kevinchang0531.github.io/night-relay/cover.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061014;color:ivory;font:bold 16px system-ui;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas,#load{position:absolute;inset:0;width:100%;height:100%;outline:none}
+#load{background:linear-gradient(0deg,#060c11 0%,transparent 74%),url(cover.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:7vw}
+b{font:italic 1000 clamp(36px,7vw,120px)/1 Arial;letter-spacing:-.065em}i{color:#ff5230}progress{width:min(410px,90%);margin:20px 0;accent-color:#74ffde}
+a{color:#74ffde;text-decoration:none;margin-right:18px}nav{position:fixed;top:10px;right:12px;background:#041018bc;padding:8px 0 8px 16px;font-size:14px}nav[hidden]{display:none}
+</style></head>
+<body><canvas tabindex="0" id="game" aria-label="夜行快遞 3D 駕駛遊戲"></canvas><div id="load"><b>NIGHT <i>RELAY</i></b><progress max="1" value="0"></progress><span id="status">正在載入城市…</span></div>
+<nav><a href="./trailer.mp4" target="_blank" rel="noopener">預告片</a><a href="../game-hub/">遊戲小站</a></nav>
+<script src="Build/Web.loader.js"></script><script>
+const canvas=document.querySelector('canvas'),nav=document.querySelector('nav');
+const config={dataUrl:'Build/Web.data.unityweb',frameworkUrl:'Build/Web.framework.js.unityweb',codeUrl:'Build/Web.wasm.unityweb',companyName:'KevinChang',productName:'Night Relay',productVersion:'1.0',devicePixelRatio:Math.min(1.35,devicePixelRatio,1600/Math.max(innerWidth,innerHeight)),print(s){console.log(s);if(s.includes('RELAY GO'))nav.hidden=true;if(s.includes('RELAY MENU'))nav.hidden=false}};
+createUnityInstance(canvas,config,v=>document.querySelector('progress').value=v).then(u=>{document.querySelector('#load').remove();canvas.focus()}).catch(e=>document.querySelector('#status').textContent='載入失敗，請重新整理或啟用 WebGL 2。'+e);
+</script></body></html>
+
